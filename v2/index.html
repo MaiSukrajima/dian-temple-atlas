@@ -45,6 +45,7 @@ body.dusk #home{background:linear-gradient(125deg,#e2ebec,#bac9d2 65%,#838fac)}b
 }
 
 @media(max-width:720px){#route-study{display:flex;flex-direction:column;gap:1px}#plan-figure{width:100%;margin:0}#plan-map svg{width:100%;height:100px}#plan-figure figcaption{display:flex;align-items:center;justify-content:center;gap:3px;font-size:11px}#plan-figure br{display:none}#route-study h3{display:inline-block;margin:0 6px}#route-study>div{width:100%}#route-study .study-actions{gap:6px}#route-study .study-actions button{min-height:42px}}
+.rubric-dim{margin:18px 0;padding:14px 18px;background:#f4f8f4;border:1px solid #d5e2d8;border-radius:10px}.rubric-dim h4{font:600 19px/1.5 SimSun,serif;color:#1c5a52;margin:0 0 4px}.rubric-dim ol{padding-left:20px;margin:9px 0}.rubric-dim li{margin:8px 0}.rubric-dim li b{font-size:14px;color:#24564f}.rubric-dim li p{margin:3px 0}.rubric-goal,.rubric-rule{font-size:13px;color:var(--sub);margin:6px 0}.rubric-goal b,.rubric-rule b{color:#1c5a52;margin-right:4px}#teacher-goal{color:#7a3b2f;background:#f8efe2;border-left:3px solid #c09546;padding:7px 12px;margin:2px 0 10px;font-size:14px}#teacher-rule{margin:4px 0 10px;color:var(--sub);font-size:14px}
 </style></head>
 <body><a class="skip" href="#archive">跳到文庙档案</a>
 <header><div class="brand"><span class="seal">滇<br>庙</span><div><strong>“庙”堂在野</strong><small>YUNNAN TEMPLE ATLAS</small></div></div><nav aria-label="主要导航"><a href="#home" class="active" >逛文庙</a><a href="#archive">文庙档案</a><a href="#evaluation">实践评价</a></nav><button class="mode flex items-center" id="mode" aria-label="切换至暮色灯笼" aria-pressed="false"><i data-icon="sun"></i><span>白昼晴空</span><i data-icon="switch"></i></button></header>
@@ -69,13 +70,14 @@ body.dusk #home{background:linear-gradient(125deg,#e2ebec,#bac9d2 65%,#838fac)}b
 <p id="mode-note" class="local-note"></p><div id="steps" aria-label="选择实践阶段"></div>
 <div class="study-grid"><article class="task-card"><small id="stage-label"></small><h3 id="task-title"></h3><p id="task-copy"></p><p><strong>准备材料</strong>　<span id="task-material"></span></p><p id="activity"></p></article>
 <article class="score-card"><small id="score-label"></small><strong id="total-score"></strong><p id="score-state"></p><p id="score-delta"></p></article></div>
-<h3 class="subheading">五个方面的学习表现</h3><p class="muted">点选一个方面，查看学习材料与教师反馈。认同占25分，是分值最高的一项。</p><div id="dimension-tabs"></div>
+<h3 class="subheading">五个方面的学习表现</h3><p class="muted">点选一个方面，查看学习材料与教师反馈。认同占25分，是分值最高的一项；五维沿“认知奠基→意识内化→实践践行→价值传播→反思升华”逐层递进。</p><div id="dimension-tabs"></div>
 <section class="panel detail-panel"><h3 id="detail-title"></h3><p id="detail-intro"></p><dl id="student-detail"></dl>
-<details id="teacher"><summary>教师查看指标与评阅依据</summary><p id="teacher-rule"></p><ol id="indicator-list"></ol><h4>可参考的学习材料</h4><p id="carrier-list"></p><div id="review-fields"></div><p class="muted" id="review-help"></p></details></section>
+<details id="teacher"><summary>教师查看指标与评阅依据</summary><p id="teacher-goal"></p><p id="teacher-rule"></p><ol id="indicator-list"></ol><h4>可参考的学习材料</h4><p id="carrier-list"></p><div id="review-fields"></div><p class="muted" id="review-help"></p></details></section>
 <div class="results-grid"><article class="panel chart-box"><h3>实践前后对比</h3><p id="compare-label"></p><div id="bars"></div></article><article class="panel chart-box"><h3>五项得分分布</h3><p>轴端为各项满分，点选名称可查看依据。</p><canvas id="radar" role="img"></canvas></article></div>
 <details class="panel extra"><summary>各地点活动情况</summary><p id="activity-caption"></p><div id="place-activity"></div></details>
 <details class="panel extra" id="materials"><summary>整理随笔与反思材料</summary><div class="writing-grid"><div class="writing-editor"><label for="writing-carrier">选择材料</label><select id="writing-carrier"><option value="essay">田野随笔（不少于800字）</option><option value="reflection">实践反思</option><option value="proposal">保护提案</option></select><p id="writing-guide"></p><label for="writing-text">材料正文</label><textarea id="writing-text" rows="6" maxlength="12000" placeholder="记下看到的细节、材料出处和你的理解。"></textarea><div class="writing-toolbar"><span id="word-count"></span><button id="load-writing-example">试读演示片段</button></div><button class="secondary" id="analyze-writing">查看可讨论的片段</button><p class="muted">本页按文字规则查找片段，供师生讨论。随笔按汉字、字母和数字估算字数。教师结合全文与访谈判断，表达不同感受均可。</p></div><div><div id="analysis-summary" role="status"></div><div id="analysis-results"></div></div></div></details>
-<details class="panel extra"><summary>分数怎么算？材料从哪里来？</summary><p>《评价维度表》规定五项满分为20、25、20、20、15分。教师按各项满分直接录分，五项相加为100分制。空白表示待评，0表示已评为零。二级指标配分、缺交处理和具体评分细则留待教师确认。</p><p>《评价方式》列出24种实践活动。教师结合现场观察和访谈判断认同，小组互评补充参与评价，听众反馈补充传播评价。页面用本地规则整理材料，分数由教师填写。</p></details>
+<details class="panel extra"><summary>分数怎么算？材料从哪里来？</summary><p>《评价维度表》规定五项满分为20、25、20、20、15分。教师按各项满分直接录分，五项相加为100分制。空白表示待评，0表示已评为零。二级指标配分、缺交处理和具体评分细则留待教师确认。</p><p>《评价方式》列出24种实践活动。五大维度沿“认知奠基→意识内化→实践践行→价值传播→反思升华”递进，认同维度为高分权重核心项，由教师结合现场观察和访谈综合判定；小组互评、受众反馈作为参与、传播维度补充。页面用本地规则整理材料，分数由教师填写。</p></details>
+<details class="panel extra" id="rubric-overview"><summary>《评价维度表》五维体系一览</summary><p class="muted">五维 · 19项二级观测指标 · 总分100分。指标与评价要点取自《评价维度表》，实施目标与评价逻辑整理自《评价方式》。</p><div id="rubric-overview-body"></div></details>
 <div class="review-actions"><span id="export-note"></span><button id="confirm-stage" class="primary" hidden>教师确认本阶段评分</button><span id="review-message" role="status"></span><button class="secondary" id="export-evaluation">导出本次记录</button></div>
 </section>
 </main>
@@ -147,6 +149,7 @@ const RUBRIC = [
     "max": 20,
     "stage": "认知奠基",
     "principle": "区分机械记忆与深度理解，以史实、文化遗存和论证说明历史联系。",
+    "goal": "夯实大学生对边疆文庙文脉、儒学南传历史、多民族交融史实的系统认知，筑牢中华民族多元一体格局的知识根基，从史料层面建立共同体意识底层认知。",
     "carriers": [
       "前置专题研学笔记",
       "文庙知识抢答竞赛",
@@ -217,6 +220,7 @@ const RUBRIC = [
     "max": 25,
     "stage": "意识内化",
     "principle": "不看套话、不看模板，结合现场观察和访谈理解学生的文化共情与认知转变。内心情感真实性由教师访谈综合判断。",
+    "goal": "依托田野实景浸润，通过思辨、表达、共情体验，实现学生从“知识认知”向“情感认同、价值认同、文化共情”的深度内化，是本项目铸牢共同体意识的核心培育环节。",
     "carriers": [
       "主题辩论赛（文化保护优先还是活化利用优先／边疆小众文庙是否具备同等共同体文化价值）",
       "文庙实地即兴演讲（3–5分钟）",
@@ -289,8 +293,9 @@ const RUBRIC = [
     "id": "participation",
     "name": "参与",
     "max": 20,
-    "stage": "实践笃行",
+    "stage": "实践践行",
     "principle": "以真实行动、真实参与、真实贡献为依据，教师核验现场任务，小组互评补充责任心、配合度与任务贡献。",
+    "goal": "将共同体意识从思想认知转化为实地行动，让学生在田野普查、团队协作、在地交流中亲身体验各民族交往交流交融的真实图景。",
     "carriers": [
       "全域文庙田野普查（测绘、拍照、遗存记录、碑刻拓片与文字采集、影像存档）",
       "原住民口述史访谈实训（征得同意后录音、整理规范口述文稿）",
@@ -360,6 +365,7 @@ const RUBRIC = [
     "max": 20,
     "stage": "价值传播",
     "principle": "关注史实准确性、传播质量、价值导向与社会效果，宣讲受众反馈卡为补充证据。",
+    "goal": "推动学生将内化的共同体认同转化为对外传播力量，主动讲好边疆多民族交融故事，扩大民族团结教育传播效能。",
     "carriers": [
       "校园／社区微宣讲（5–8分钟，配简易受众反馈卡）",
       "“边疆文脉·民族共生”演讲展演",
@@ -431,6 +437,7 @@ const RUBRIC = [
     "max": 15,
     "stage": "反思升华",
     "principle": "结合调研提出有针对性、可操作性的保护与民族团结建议，观察从一次实践走向持续行动的计划。",
+    "goal": "通过复盘、研讨、提案创作，让学生站在边疆治理、文化传承、民族团结高度进行深度反思，实现共同体意识二次升华、长效扎根。",
     "carriers": [
       "实践复盘大会",
       "文庙活化保护提案创作（现状分析／存在问题／活化保护对策）",
@@ -606,10 +613,11 @@ function selectDimension(id){
 }
 function detail(){
   const i=state.dim,d=RUBRIC[i],rec=stageRecord();
-  txt('detail-title',friendly[i]+' · '+d.name+'（'+d.max+'分）');
+  txt('detail-title',friendly[i]+' · '+d.name+'（'+d.max+'分）· '+d.stage);
   txt('detail-intro',introductions[i]);
-  txt('teacher-rule',d.principle);
-  by('indicator-list').innerHTML=d.items.map(item=>'<li id="indicator-'+item.id+'"><b>'+item.title+'</b><p>'+item.point+'</p></li>').join('');
+  txt('teacher-goal','实施目标　'+d.goal);
+  txt('teacher-rule','评价逻辑　'+d.principle);
+  by('indicator-list').innerHTML=d.items.map((item,n)=>'<li id="indicator-'+item.id+'"><b>'+(n+1)+'. '+item.title+'</b><p>'+item.point+'</p></li>').join('');
   txt('carrier-list',d.carriers.join('、'));
   const field=document.getElementById('review-fields');
   field.replaceChildren();txt('review-help',demoMode()?'当前显示演示数据。要试填评分，请在本节顶部切换到“本页练习记录”。':'分数按本项满分录入，空白表示待评。');
@@ -693,6 +701,13 @@ by('export-evaluation').onclick=()=>{
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='文庙实践-'+(demoMode()?'演示数据':'本页练习')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
 };
 renderStage();
+function renderRubricOverview(){
+  by('rubric-overview-body').innerHTML=RUBRIC.map(d=>{
+    const indicators=d.items.map((it,n)=>'<li><b>'+(n+1)+'. '+escapeHTML(it.title)+'</b><p>'+escapeHTML(it.point)+'</p></li>').join('');
+    return '<section class="rubric-dim"><h4>'+escapeHTML(d.name)+'（'+d.max+'分）· '+escapeHTML(d.stage)+'</h4><p class="rubric-goal"><b>实施目标</b>　'+escapeHTML(d.goal)+'</p><p class="rubric-rule"><b>评价逻辑</b>　'+escapeHTML(d.principle)+'</p><ol>'+indicators+'</ol></section>';
+  }).join('');
+}
+renderRubricOverview();
 const writingSamples={
   essay:'【模拟教学片段】我原以为边疆文庙只是远离中心的遗存，后来在昆明文庙查阅1276年创建的史料后，意识到评价文化位置需要历史证据。在建水文庙观察碑刻并核对项目摘要时，我开始追问“一地遗存、多民族共建、全民族共享”具体由哪些材料支持，因此想补充碑文释读和多方访谈。我访谈社区居民，记录其对共同守护文化遗产的理解，但这段模拟叙事仍需要现场录音和访谈授权作为核验依据。我建议每月由整理组核对档案编号，开展长期志愿服务并定期回访。这是一段用于测试分析功能的虚构材料，尚未达到800字要求。',
   reflection:'【模拟教学片段】我在建水文庙观察碑刻风化并查阅保护资料，因此认为边疆文化传承的问题需要联系地方管理与公众参与。原先我只关心参观体验，现在意识到各民族共同守护遗存还需要档案、经费和日常协作。我建议下学期由采集组负责每月回访，整理组核对照片编号，定期复盘长期志愿服务的效果。以上为虚构材料，用于展示分析流程。',
