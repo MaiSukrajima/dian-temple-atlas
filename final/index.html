@@ -570,20 +570,128 @@ footer small{white-space:normal;max-width:100%}
   .app-pane.is-on{animation:none}
 }
 
-/* v3.1 明日题目 */
-.today-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
-.slot{flex:1 1 330px;min-width:0;background:#fffdf7;border:1px solid #e2dac6;border-left:3px solid #a6382c;border-radius:12px;padding:18px 18px 15px;display:flex;flex-direction:column;gap:9px;box-shadow:0 1px 2px #2c3a2c12,0 12px 26px -18px #2c3a2c45}
-.slot-no{font-size:10.5px;letter-spacing:.16em;color:#a09a86}
-.slot-meta{display:flex;gap:8px;flex-wrap:wrap}
-.slot-tag{font-size:11px;padding:2px 9px;border-radius:999px;background:#f4efe2;color:#6b6350;border:1px solid #e6ddc8}
-.slot h3{font-size:16px;line-height:1.6;color:#3b3a30;font-weight:600}
-.slot-line{font-size:12.6px;color:#6b6a5c;display:flex;gap:8px;align-items:baseline}
-.slot .blank{color:#b3aa93;border-bottom:1px dashed #d8cfb8;min-width:96px;display:inline-block}
-.slot .fill{margin-top:auto;padding-top:9px;border-top:1px dashed #e5ddc9;font-size:11.2px;color:#9a9484;letter-spacing:.02em}
-.today-note{margin-top:18px;background:#f8f3e7;border:1px solid #e7ddc7;border-left:3px solid #b57f2a;border-radius:12px;padding:16px 18px}
-.today-note b{font-size:11.5px;letter-spacing:.12em;color:#8a6a3a}
-.today-note p{font-size:12.6px;line-height:1.85;color:#5f5c4e;margin-top:7px;text-wrap:pretty}
-@media(max-width:720px){.slot{flex:1 1 100%;padding:16px}}
+/* ===== v3.4 问卷 ===== */
+.survey-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;background:#fffdf7;border:1px solid #e6ddc8;border-radius:14px;padding:14px 18px;box-shadow:0 10px 26px -20px #2c3a2c55}
+.survey-progress{flex:1;min-width:180px;height:9px;border-radius:999px;background:#ede6d2;overflow:hidden}
+.survey-progress i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#2c5478,#a6382c,#b57f2a);transition:width .35s ease}
+.survey-count{font-size:12.5px;color:#5f5c4e;white-space:nowrap}
+.survey-count b{font-size:18px;color:#a6382c;margin-right:2px}
+.survey-dims{display:flex;gap:7px;flex-wrap:wrap}
+.survey-dims span{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid;opacity:.5;transition:.2s;white-space:nowrap}
+.survey-dims span.on{opacity:1;box-shadow:0 0 0 1px inset}
+.svgroup{margin-top:30px}
+.svgroup-head{display:flex;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--c)}
+.svgroup-head h3{font-size:16.5px;color:#2f3630;font-weight:700}
+.svgroup-head small{margin-left:auto;font-size:12px;color:#8a8b76}
+.svgroup-dot{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c);transform:rotate(45deg)}
+.svq{background:#fff;border:1px solid #e3dcc8;border-radius:14px;padding:16px 18px;margin-top:12px;box-shadow:0 1px 2px #2c3a2c0e,0 12px 28px -26px #2c3a2c88;transition:box-shadow .2s,border-color .2s}
+.svq:hover{border-color:#d5cbb0}
+.svq.skipped{background:#faf7ee}
+.svq.skipped .svq-no{background:#9a9484}
+.svq-top{display:flex;gap:11px;align-items:flex-start}
+.svq-no{flex:none;width:27px;height:27px;border-radius:9px;background:var(--c);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.svq-text{font-size:14.5px;line-height:1.7;color:#2f3630;font-weight:600}
+.svq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:13px}
+.svopt{display:flex;gap:9px;align-items:flex-start;text-align:left;border:1.5px solid #e6dec8;background:#fbf8ef;border-radius:11px;padding:9px 11px;cursor:pointer;font-size:12.8px;line-height:1.6;color:#4c554d;transition:.16s}
+.svopt:hover{border-color:#cbbfa0;background:#f7f2e4;transform:translateY(-1px)}
+.svopt.on{border-color:var(--c);background:#fff;box-shadow:0 0 0 1px var(--c) inset,0 6px 16px -12px var(--c)}
+.svopt b{flex:none;width:21px;height:21px;border-radius:7px;background:#eee7d3;color:#7a7260;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.svopt.on b{background:var(--c);color:#fff}
+.svskip{margin-top:9px;font-size:11.5px;color:#9a9484;background:none;border:none;border-bottom:1px dotted #c9c0a8;cursor:pointer;padding:0 0 1px}
+.svskip:hover{color:#6b6350}
+.survey-submit{margin-top:30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;bottom:10px;z-index:5;background:#fffdf7ee;backdrop-filter:blur(4px);border:1px solid #e6ddc8;border-radius:16px;padding:14px 18px;box-shadow:0 14px 34px -18px #2c3a2c66}
+.survey-submit button{font-size:14.5px;font-weight:700;padding:11px 22px;border-radius:12px;border:none;background:#a6382c;color:#fff;cursor:pointer;letter-spacing:.05em;box-shadow:0 8px 20px -10px #a6382c99;transition:.2s}
+.survey-submit button:hover{transform:translateY(-1px);box-shadow:0 12px 26px -10px #a6382caa}
+.survey-submit button:disabled{background:#c9c2ae;box-shadow:none;cursor:not-allowed;transform:none}
+.survey-submit small{font-size:12.5px;color:#8a8b76}
+/* 结果报告 */
+#result-dialog{border:none;background:transparent;max-width:960px;width:calc(100% - 32px);padding:0}
+#result-dialog::backdrop{background:#232c26d9;backdrop-filter:blur(6px)}
+.result-wrap{background:#fdfaf1;border-radius:24px;overflow:hidden;position:relative;max-height:92vh;overflow-y:auto;box-shadow:0 40px 100px -32px #101c14cc}
+#result-dialog[open] .result-wrap{animation:rpop .5s cubic-bezier(.22,1,.36,1)}
+@keyframes rpop{from{opacity:0;transform:translateY(18px) scale(.965)}to{opacity:1;transform:none}}
+#result-close{position:absolute;top:16px;right:16px;z-index:3;width:36px;height:36px;border-radius:12px;border:1px solid #e0d5b8;background:#fffdf7;color:#6b6350;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.18s}
+#result-close:hover{background:#a6382c;color:#fff;border-color:#a6382c}
+.result-head{position:relative;padding:34px 38px 26px;background:linear-gradient(118deg,#f9f2e1 0%,#f4e9d3 55%,#efe2c8 100%);overflow:hidden}
+.result-head::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#a6382c14,transparent 68%)}
+.result-head .chapter{color:#a6382c}
+.result-head h2{font-size:32px;letter-spacing:.03em;margin-top:12px;color:#2b332d;position:relative}
+.result-head h2 i{font-style:normal;color:#a6382c}
+.result-head p{margin-top:9px;font-size:14px;color:#6b6350;line-height:1.7;position:relative}
+.result-strip{display:flex;height:5px;margin-top:20px;border-radius:999px;overflow:hidden;position:relative}
+.result-strip i{flex:1}
+.result-grid{display:grid;grid-template-columns:252px 1fr;gap:24px;padding:26px 38px 18px;align-items:start}
+.result-ringbox{position:relative;width:236px;margin:0 auto}
+.result-ringbox canvas{width:236px;height:236px;display:block}
+.result-ringcore{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.result-ringcore b{font-size:44px;color:#a6382c;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.result-ringcore span{font-size:12px;color:#8a8b76}
+.result-ringcore em{font-style:normal;font-weight:700;color:#6b6350}
+.result-ringcore small{font-size:11px;padding:3px 12px;border-radius:999px;border:1px solid #e0d5b8;color:#a6382c;background:#fff;margin-top:7px;letter-spacing:.08em}
+.result-radarbox canvas{width:330px;height:268px;display:block;margin:0 auto}
+.result-bars{display:flex;flex-direction:column;gap:14px}
+.rbar-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:6px}
+.rbar-head b{font-weight:700}
+.rbar-head span{color:#8a8b76;font-variant-numeric:tabular-nums}
+.rbar-track{height:12px;border-radius:999px;background:#ede5d1;overflow:hidden;box-shadow:inset 0 1px 2px #2c3a2c14}
+.rbar-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));box-shadow:0 1px 3px color-mix(in srgb,var(--c) 55%,transparent);transition:width .8s cubic-bezier(.22,1,.36,1);position:relative;width:0}
+.rbar-track i::after{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(180deg,#ffffff3d,transparent 55%)}
+.rbar-track i::before{content:"";position:absolute;inset:0;border-radius:999px;background:repeating-linear-gradient(-60deg,#ffffff14 0 8px,transparent 8px 16px)}
+.result-chainbox{padding:8px 38px 20px}
+.result-chainbox>small{font-size:11.5px;color:#8a8b76;letter-spacing:.14em}
+.result-chain{display:flex;align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap}
+.chain-step{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid #e6ddc6;background:#fbf8ef;color:#9a9484;font-size:12.5px;transition:.2s}
+.chain-step i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#eae3cd;color:#9a9484;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.chain-step b{font-weight:600}
+.chain-step.on{border-color:var(--c);color:var(--c);background:#fff}
+.chain-step.on i{background:var(--c);color:#fff}
+.chain-step.now{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent),0 10px 22px -14px var(--c);transform:scale(1.05)}
+.chain-step.now b{font-weight:800}
+.chain-step.now::after{content:"当前";font-size:10px;padding:1px 8px;border-radius:999px;background:var(--c);color:#fff;font-weight:700}
+.chain-arrow{color:#cfc6a8;font-size:12px}
+.result-archetype{padding:0 38px 24px}
+.arch-card{border:1.5px solid #e2d9c2;border-left:6px solid var(--c);border-radius:18px;padding:20px 22px;background:linear-gradient(135deg,#fffdf7,#fbf6e9);box-shadow:0 18px 40px -26px #2c3a2c99}
+.arch-top{display:flex;gap:14px;align-items:center}
+.arch-seal{flex:none;width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;font-size:21px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px -10px var(--c);position:relative}
+.arch-seal::after{content:"";position:absolute;inset:4px;border:1.5px solid #ffffff55;border-radius:10px}
+.arch-top small{font-size:11px;color:#8a8b76;letter-spacing:.1em}
+.arch-top h3{font-size:21px;margin-top:4px;color:#2b332d}
+.arch-top h3 i{font-style:normal;color:var(--c)}
+.arch-card>p{margin-top:13px;font-size:13.5px;line-height:1.85;color:#5b6a60}
+.arch-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.arch-tags span{font-size:11.5px;padding:4px 12px;border-radius:999px;border:1px solid #ddd2b6;color:#6b6350;background:#f8f3e6}
+.arch-tags .tag-main{background:var(--c);border-color:var(--c);color:#fff;font-weight:700;box-shadow:0 6px 14px -8px var(--c)}
+.result-foot{display:flex;align-items:center;gap:16px;padding:18px 38px 26px;border-top:1px dashed #e2d9c2;flex-wrap:wrap}
+.result-foot p{flex:1;min-width:260px;font-size:12px;line-height:1.75;color:#8a8b76}
+.result-foot button{font-size:14px;font-weight:700;padding:11px 24px;border-radius:14px;border:none;background:linear-gradient(135deg,#b0412f,#a6382c);color:#fff;cursor:pointer;box-shadow:0 10px 24px -10px #a6382c99;transition:.18s}
+.result-foot button:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px #a6382cbb}
+@media(max-width:860px){.result-grid{grid-template-columns:1fr}.result-radarbox canvas{width:100%;height:auto}.result-head{padding:26px 20px 18px}.result-grid,.result-chainbox,.result-archetype,.result-foot{padding-left:20px;padding-right:20px}}
+/* ===== v3.4 定位 ===== */
+.loc-panel{position:absolute;left:16px;bottom:16px;z-index:12;width:min(332px,calc(100% - 32px));background:#fffdf7ec;backdrop-filter:blur(5px);border:1px solid #e2d9c2;border-radius:16px;box-shadow:0 18px 44px -20px #2c3a2c88;padding:14px 16px;text-align:left}
+.loc-head{display:flex;align-items:center;gap:9px}
+.loc-dot{flex:none;width:11px;height:11px;border-radius:50%;background:#2c5478;animation:locpulse 1.8s infinite}
+@keyframes locpulse{0%,100%{box-shadow:0 0 0 3px #2c547830}50%{box-shadow:0 0 0 8px #2c547810}}
+.loc-titles{display:flex;flex-direction:column;line-height:1.3}
+.loc-titles b{font-size:15.5px;color:#24302a}
+.loc-titles small{font-size:11px;color:#8a8b76}
+#loc-close{margin-left:auto;width:26px;height:26px;border-radius:8px;border:1px solid #e2d9c2;background:#fffdf7;color:#8a8b76;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.loc-panel>p{font-size:12.6px;color:#5b6a60;line-height:1.7;margin-top:9px}
+.loc-actions{display:flex;gap:8px;margin-top:11px}
+.loc-actions button{flex:1;font-size:12.5px;font-weight:600;padding:8px 10px;border-radius:10px;border:1px solid #d8ceb2;background:#f6f1e2;color:#4c554d;cursor:pointer;transition:.15s}
+.loc-actions button:hover{background:#efe7d2}
+.loc-actions .primary{background:#2c5478;border-color:#2c5478;color:#fff}
+.loc-actions .primary:hover{background:#23466a}
+.loc-dots{display:flex;gap:6px;margin-top:11px}
+.loc-dots span{flex:1;height:5px;border-radius:999px;background:#e4dcc4;cursor:pointer;transition:.2s}
+.loc-dots span:hover{background:#cfc5a8}
+.loc-dots span.on{background:#2c5478}
+.flat-view .loc-panel{display:none!important}
+.loc-panel:not([hidden]) ~ .plate{display:none}
+#loc-toggle.on{background:#2c5478;border-color:#2c5478;color:#fff}
+.loc-actions button:disabled{opacity:.45;cursor:default;transform:none}
+.loc-actions button:disabled:hover{background:#f6f1e2}
+.loc-actions .primary:disabled:hover{background:#2c5478}
+@media(max-width:720px){.loc-panel{left:8px;bottom:8px;width:calc(100% - 16px);padding:12px 13px}}
 </style></head>
 <body><a class="skip" href="#archive">跳到文庙档案</a>
 <header><div class="brand"><span class="seal">滇<br>庙</span><div><strong>“庙”堂在野</strong><small>YUNNAN TEMPLE ATLAS</small></div></div><nav class="appswitch" aria-label="内容板块"><button type="button" data-app="temple" aria-selected="true" role="tab"><span>文庙</span><small>现场与档案</small></button><button type="button" data-app="community" aria-selected="false" role="tab"><span>铸牢</span><small>评价体系</small></button></nav><button class="mode flex items-center" id="mode" aria-label="切换至暮色灯笼" aria-pressed="false"><i data-icon="sun"></i><span>白昼晴空</span><i data-icon="switch"></i></button></header>
@@ -592,7 +700,13 @@ footer small{white-space:normal;max-width:100%}
 <h2>逛文庙、做实践；体系与评分另在一处。</h2>
 <p class="subtitle">这一板块只管现场：沿中轴逛文庙、对照嵩明两座魁阁，把看到的东西记下来。看体系、查指标、读评分规则，请切到顶部“铸牢”。</p>
 <div class="actions"><a class="tw-cta" href="#twins">双阁对读 ↗</a><button id="tour" class="primary"><i data-icon="route"></i>开始逛文庙<i data-icon="arrow"></i></button></div><div class="hero-links"><a href="#archive">认识六座文庙</a><a href="#evaluation">实践记录</a><a href="#c-overview" data-app-jump="community">评价体系</a></div></div>
-<div id="stage" aria-label="可旋转的文庙布局示意"><div id="model"></div><div id="pins"></div><img id="study-image" hidden alt=""><button id="finish-study" hidden>看整体 · 返回全景</button><div id="scene-tools"><button id="flat" class="mode">看静态图</button><button id="reset" title="回到初始视角" aria-label="回到初始视角"><i data-icon="reset"></i></button></div></div>
+<div id="stage" aria-label="可旋转的文庙布局示意"><div id="model"></div><div id="pins"></div><div id="loc-panel" class="loc-panel" hidden>
+<div class="loc-head"><i class="loc-dot"></i><div class="loc-titles"><b id="loc-now">泮池</b><small id="loc-step">第 1 站 / 共 4 站</small></div><button id="loc-close" aria-label="关闭定位"><i data-icon="close"></i></button></div>
+<p id="loc-next">接下来：过三孔桥，向北前往棂星门</p>
+<div class="loc-actions"><button id="loc-prev" type="button">← 上一站</button><button id="loc-go" type="button" class="primary">去下一站 →</button></div>
+<div class="loc-dots" id="loc-dots"><span class="on"></span><span></span><span></span><span></span></div>
+</div>
+<img id="study-image" hidden alt=""><button id="finish-study" hidden>看整体 · 返回全景</button><div id="scene-tools"><button id="loc-toggle" class="mode" aria-pressed="false">开启定位</button><button id="flat" class="mode">看静态图</button><button id="reset" title="回到初始视角" aria-label="回到初始视角"><i data-icon="reset"></i></button></div></div>
 <aside id="study-panel" hidden aria-label="建筑观察">
 <section id="route-study"><figure id="plan-figure"><div id="plan-map"></div><figcaption><b>文庙布局示意</b><br><i class="axis-key"></i>中轴<i class="route-key"></i>游览路线</figcaption></figure>
 <div><small id="station-step"></small><h3 id="station-name"></h3><p id="station-hint"></p><div class="study-actions"><button id="toggle-plan" aria-controls="plan-figure">收起俯视图</button><button id="station-lesson">建筑介绍</button><button id="next-station"></button></div></div></section>
@@ -635,7 +749,8 @@ footer small{white-space:normal;max-width:100%}
 </div>
 <div class="app-pane" id="app-community" data-app="community" hidden>
 <nav class="subnav" aria-label="铸牢板块导航">
-<a class="chip" href="#c-today" style="--c:#a6382c"><b></b>明日题目</a><a class="chip" href="#c-overview" style="--c:#8f5138"><b></b>五维体系</a>
+<a class="chip" href="#c-survey" style="--c:#a6382c"><b></b>问卷测评</a>
+<a class="chip" href="#c-overview" style="--c:#8f5138"><b></b>五维体系</a>
 <a class="chip" href="#c-matrix" style="--c:#2c5478"><b></b>19 项指标</a>
 <a class="chip" href="#c-practice" style="--c:#476a45"><b></b>24 项活动</a>
 <a class="chip" href="#c-rule" style="--c:#b57f2a"><b></b>判定规则</a>
@@ -648,11 +763,12 @@ footer small{white-space:normal;max-width:100%}
 <div class="comm-hero-grid">
 <div>
 <h1 id="comm-title">五个维度<br>一条<em>成长链</em></h1>
-<p class="comm-lede">文庙板块回答“看什么、记什么”；这一板块回答“凭什么这样评”，并以明天的题目为主体：题目、指标、活动、判定规则挂同一套五维，现场任何一条观察都能回溯到具体指标，不再散落在长页面里。</p>
+<p class="comm-lede">文庙板块回答“看什么、记什么”；这一板块回答“凭什么这样评”。先答 20 道五维问卷、拿一份成长报告，再对照 19 项二级指标、24 种实践活动与 100 分制判定规则——现场任何一条观察，都能回溯到具体维度与指标。</p>
 <div class="comm-stats">
 <div><strong id="stat-dims">5</strong><small>评价维度</small></div>
 <div><strong id="stat-items">19</strong><small>二级指标</small></div>
 <div><strong id="stat-acts">24</strong><small>实践活动</small></div>
+<div><strong>20</strong><small>问卷题目</small></div>
 <div><strong>100</strong><small>总分</small></div>
 </div>
 </div>
@@ -663,13 +779,23 @@ footer small{white-space:normal;max-width:100%}
 </div>
 </section>
 
-<section class="comm" id="c-today" aria-labelledby="c-today-title">
+<section class="comm" id="c-survey" aria-labelledby="c-survey-title">
 <div class="comm-inner">
-<div class="chapter"><b></b>明日题目 · 主体</div>
-<h2 id="c-today-title">明天要讲的题，先按体系排好位</h2>
-<p class="lede">朱老师说具体题目明早给。这一节就是铸牢板块的主体：题目一到，只替题干，题型、所属维度、可观测点、评分落点四栏已按五维指标留好，结构不用再动。</p>
-<div class="today-grid" id="c-today-list"></div>
-<div class="today-note"><b>题目怎么落位</b><p>先看题型：辩论、演讲、访谈归认同，研讨归认知，写作与提案归反馈，宣讲与短视频归传播。再看题干：把动词拆成可观察的行为——“比较”“说明”“提出”各对应一类证据。最后看落点：每题至少挂一项二级指标，评分时按该维度满分折算，避免出现“答得热闹、落不到分”的题。</p></div>
+<div class="chapter"><b></b>问卷测评</div>
+<h2 id="c-survey-title">20 道题 · 五维计分</h2>
+<p class="lede">作答说明：每题均为单选，请按当前实际情况选择“能够完整达到的最高一档”，不必按理想状态作答。A—E 依次对应 0、1、2、3、4 级，折合 0、1.25、2.50、3.75、5 分；认知 4 题 20 分、认同 5 题 25 分、参与 4 题 20 分、传播 4 题 20 分、反馈 3 题 15 分，合计 100 分。“未经历／无法判断”可点“跳过此题”，按有效题均分处理。</p>
+<div class="survey-bar">
+<div class="survey-progress"><i id="sv-bar"></i></div>
+<div class="survey-count"><b id="sv-done">0</b>/20 已答</div>
+<div class="survey-dims" id="sv-dims"></div>
+</div>
+<form id="survey-form" onsubmit="return false">
+<div id="survey-groups"></div>
+<div class="survey-submit">
+<button type="button" id="sv-submit" disabled>提交并查看我的结果</button>
+<small id="sv-hint">还有 20 题未作答</small>
+</div>
+</form>
 </div>
 </section>
 
@@ -762,6 +888,36 @@ footer small{white-space:normal;max-width:100%}
 
 </main>
 <footer><span>“庙”堂在野 · 文化润滇</span><small>国家级大创项目孵化成果　/　公众号「滇庙微光」</small><a href="#home">回到首页 ↑</a></footer>
+<dialog id="result-dialog" aria-labelledby="result-title">
+<div class="result-wrap">
+<button id="result-close" aria-label="关闭报告"><i data-icon="close"></i></button>
+<div class="result-head">
+<div class="chapter"><b></b>五维成长报告</div>
+<h2 id="result-title">你的主导类型</h2>
+<p id="result-sub"></p>
+<div class="result-strip" aria-hidden="true"><i style="background:#2c5478"></i><i style="background:#a6382c"></i><i style="background:#476a45"></i><i style="background:#b57f2a"></i><i style="background:#6d5385"></i></div>
+</div>
+<div class="result-grid">
+<div class="result-ringbox">
+<canvas id="result-ring-cv"></canvas>
+<div class="result-ringcore"><b id="result-score">0</b><span>/ <em id="result-max">100</em> 分</span><small id="result-stage">—</small></div>
+</div>
+<div class="result-radarbox">
+<canvas id="result-radar"></canvas>
+</div>
+<div class="result-bars" id="result-bars"></div>
+</div>
+<div class="result-chainbox">
+<small>你所在的成长阶段</small>
+<div class="result-chain" id="result-chain"></div>
+</div>
+<div class="result-archetype" id="result-archetype"></div>
+<div class="result-foot">
+<p id="result-note"></p>
+<button id="result-redo" class="primary">重新作答</button>
+</div>
+</div>
+</dialog>
 <dialog id="lesson" aria-labelledby="lessonTitle"><div class="dialog-inner"><div class="chapter">文庙导览 · 建筑介绍</div><button id="close" aria-label="关闭介绍"><i data-icon="close"></i></button><h2 id="lessonTitle"></h2><p id="lessonBody"></p><h3>可以观察什么</h3><p id="question"></p><button id="lesson-view">到这里观察</button><button id="inspect-eaves" hidden>看屋檐怎么搭</button><button id="toRecord" class="primary">查阅关联文庙<i data-icon="arrow"></i></button></div></dialog>
 <script>'use strict';
 const by=id=>document.getElementById(id), all=(s,root=document)=>[...root.querySelectorAll(s)];
@@ -1782,14 +1938,7 @@ function renderCommunity(){
   all('#c-dimswitch button').forEach(b=>b.addEventListener('click',()=>{commDim=+b.dataset.i;syncCommDim()}));
   by('c-acts').innerHTML=RUBRIC.map((d,i)=>d.carriers.map((c,n)=>'<article class="act" style="--c:'+DIMC[i]+'" data-dim="'+d.name+'"><b>'+'ABCDE'[i]+(n+1)+' · '+d.name+'</b><p>'+escapeHTML(c)+'</p></article>').join('')).join('');
   by('weight-rows').innerHTML=RUBRIC.map((d,i)=>'<tr style="--c:'+DIMC[i]+'"><td><b>'+d.name+'</b></td><td>'+d.max+' 分</td><td><span class="bar" style="display:inline-block;width:'+(d.max*2.2)+'px"></span> <span class="pct">'+Math.round(d.max)+'%</span></td><td style="font-size:12px;color:#6b7a70">'+DIMBASIS[i]+'</td></tr>').join('');
-  const TODAY=[
-['01','待定','待定','题干待老师提供','—'],
-['02','待定','待定','题干待老师提供','—'],
-['03','待定','待定','题干待老师提供','—']
-];
-by('c-today-list').innerHTML=TODAY.map(s=>'<article class="slot"><div class="slot-no">题目 '+s[0]+'</div><div class="slot-meta"><span class="slot-tag">题型 '+s[1]+'</span><span class="slot-tag">维度 '+s[2]+'</span></div><h3>'+s[3]+'</h3><p class="slot-line">可观测点　<span class="blank">待补</span></p><p class="slot-line">评分落点　<span class="blank">待挂指标</span></p><div class="fill">替换方式：只改题干，另三栏随题干补</div></article>').join('');
-by('c-topics-list').innerHTML=TOPICS.map(t=>'<article class="topic" style="--c:'+t[2]+'"><div class="topic-head"><span class="topic-kind">'+t[0]+'</span><small>'+t[1]+'</small></div><h3>'+t[3]+'</h3><p>'+t[4]+'</p><p class="watch"><b>评分落点</b>　'+t[5]+'</p></article>').join('')+
-    '<article class="slot"><b>待挂载 · 明日题目</b><p>负责人将于明日早上提供本轮具体题目。此位置预留为题目清单入口：收到后按“维度—题型—可观测点”三列补齐即可，页面结构与样式无需再改。</p></article>';
+  by('c-topics-list').innerHTML=TOPICS.map(t=>'<article class="topic" style="--c:'+t[2]+'"><div class="topic-head"><span class="topic-kind">'+t[0]+'</span><small>'+t[1]+'</small></div><h3>'+t[3]+'</h3><p>'+t[4]+'</p><p class="watch"><b>评分落点</b>　'+t[5]+'</p></article>').join('');
   syncCommDim();
 }
 function syncCommDim(){
@@ -1828,6 +1977,208 @@ all('[data-app-jump]').forEach(a=>a.addEventListener('click',()=>setApp(a.datase
 addEventListener('hashchange',routeHash);
 routeHash();
 
+</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var DIMS=[{id:'cognition',name:'认知',max:20,color:'#2c5478'},{id:'identity',name:'认同',max:25,color:'#a6382c'},{id:'participate',name:'参与',max:20,color:'#476a45'},{id:'spread',name:'传播',max:20,color:'#b57f2a'},{id:'feedback',name:'反馈',max:15,color:'#6d5385'}];
+var Q=[
+[0,'结合文庙建筑、碑刻、办学历史等材料，你目前能在多大程度上说明“各民族共同创造了中华文化”？',['举不出具体例子','能举一例，但说不清其意义','能举文庙中的事例，说明大致关系','能举两例以上，说明各民族具体参与','能标明材料来源，说明其对中华文化的贡献']],
+[0,'开展一次知识分享，你目前能否用“多元一体”解释中华民族共同体？',['说不清“多元”“一体”各指什么','只知道多元（差异），不知一体','能分别解释，说不清二者关系','能说明文化多样性如何构成整体','能结合文庙材料，说明多元如何汇成一体']],
+[0,'你目前能如何说明文庙等历史遗迹是各民族交往交流交融的见证？',['只能介绍建筑年代、外观','知道“见证”这一说法，说不出依据','能指出一处相关遗存或故事','能结合遗存，说明其中的交往过程','能区分实物、文献、口述三类材料及其见证价值']],
+[0,'如果进行文庙即兴讲解，你目前能讲清边疆文脉与中华文脉的关系吗？',['讲不清二者的关系','能介绍本地文庙，但联不到中华文化整体','能说“边疆同属中华”，但缺具体事例','能结合建筑或办学史实，说明二者联系','能讲清共同基础，并说明各民族的丰富发展']],
+[1,'对“文庙不仅是地方历史建筑，也是各民族共同文化记忆的载体”这一说法，你的认同程度是？',['不认同，它只是地方古迹','不太认同，它主要属于汉族儒学','认同，但主要从建筑或旅游角度看','比较认同，能说出“共同记忆”的理由','非常认同，能举出各民族共建的事例']],
+[1,'结合实践中接触到的历史故事，你对各民族“休戚与共、荣辱与共、生死与共、命运与共”的共鸣程度是？',['没有共鸣，只是记住了词句','共鸣较弱，觉得离自己较远','一般，能说出含义但触动不大','较强，能对应到一两个具体故事','很强，能联系自身经历谈体会']],
+[1,'讨论“如何对待民族文化差异”时，你的立场更接近哪一档？',['只强调差异，认为各有各的','只强调共同，认为差异不太重要','两者都认可，但讲不清如何平衡','认为应以共同性为主、差异受尊重','能结合实例，论证两者如何共存']],
+[1,'经过实践教学，你对中华民族整体的归属感达到什么程度？',['没有明显感受','有一点，但说不具体','有归属感，主要来自日常学习生活','较强，能举一个具体事例','很强，能举多个事例并说明缘由']],
+[1,'围绕共有文化保护，结合正确的国家观、历史观、民族观、文化观、宗教观，你目前能落实到哪些行动？',['说不出具体行动','只能说“遵守参观规定”一类笼统做法','能提出一项具体可行的行动','能提出两项以上，并说明做法','能结合五观，说明为何这样做']],
+[2,'在田野实践中，你对各民族交往交流交融内容的观察与记录，最接近哪种情况？',['以参观拍照为主，不另作记录','按任务拍照记录，较少主动找线索','能围绕任务，记录一处遗存或故事','能带着问题记录，并补充查阅或询问','能比对不同材料，核对疑问形成发现']],
+[2,'与讲解员、居民或游客交流时，你的访谈与记录表现最接近哪种情况？',['参与了交流，但没有形成记录','记了部分回答，未核对原意','能征得同意、尊重习俗，按原意记录','能追问具体事例，并不清楚处予以确认','能区分原话、理解与待核实，并保护隐私']],
+[2,'实践小组出现意见分歧时，你通常如何参与处理？',['回避讨论，不参与解决','表达自己意见，较少听取他人理由','能听取不同意见，接受协商结果','能说明理由、协调分歧，推动形成方案','能提出调整方案，并跟进落实']],
+[2,'近一学期，你主动向亲友讲述文庙文化或各民族交往交流交融故事的次数是？（同一次交流不重复计）',['0次','1次','2至3次','4至5次','6次及以上']],
+[3,'若以文庙为素材创作推文、短视频或调研报告，你目前能达到什么程度？',['不知道从何入手','能收集素材，较难形成完整作品','能围绕主题，完成结构完整的作品','能清楚呈现核实后的交往交融内容','能按受众调整，并依反馈修改']],
+[3,'若面向校园或社区开展共同体主题分享，你目前能承担什么工作？',['不知道如何参与','能协助布置、签到等事务','能承担资料准备或一个讲解环节','能制定方案、协调分工并完成分享','能设计互动，收集反馈并改进方案']],
+[3,'面对日常交流中可能损害民族团结的误解或不当表达，你的回应能力最接近哪种情况？',['判断不出问题所在，也不会回应','觉得不妥，但说不出原因','能指出不妥，表明尊重平等的立场','能结合事实平和解释，不以偏概全','能针对对方疑问展开沟通，并提供可靠资料']],
+[3,'日常交流中，你能自然地向他人解释“多元一体”吗？',['解释不了','只能重复概念或口号','能用自己的话说清基本含义','能结合故事或生活例子讲明白','能按对方疑问调整，讲清共性与差异的关系']],
+[4,'结合文庙保护与传播现状，你目前对现实问题的分析能达到什么程度？',['说不出具体问题','只能说“保护不够”“宣传不足”','能指出具体问题，如碑刻难读、讲解单一','能结合观察或访谈，分析问题成因','能说明其影响，并区分证据与推测']],
+[4,'参加实践教学“金点子”交流会，你能提出怎样的改进建议？',['提不出建议','只能提方向，如加强宣传、丰富活动','能针对具体问题提出相应措施','能说明由谁做、怎么做、需要什么条件','能说明实施难点，以及如何检验效果']],
+[4,'对今后持续关注文庙等文化遗产、参与民族团结相关实践，你的计划最接近哪种情况？',['暂时没有计划','有意愿，但未确定具体行动','已确定一项准备开展的行动','已明确内容、时间与参与方式','已安排持续参与及回顾调整的时间']]
+];
+var ARCH=[
+{n:'石榴蹦籽系',nick:'蹦籽传声筒',main:3,cross:[2,1],q:[13,16,12,7],d:'一有故事就想传出去，擅长把“多元一体”做成别人愿意看的小东西。'},
+{n:'文庙根须系',nick:'红墙挖根人',main:0,cross:[1],q:[0,1,2,3,4],d:'别人看红墙，他挖红墙底下的根，专治“只知结论不知来路”。'},
+{n:'界碑描红系',nick:'界碑描红员',main:3,cross:[2,4,1],q:[15,6,10,17],d:'线歪了就扶正，字淡了就描红，评论区里的稳定器。'},
+{n:'同心结系',nick:'线头掌柜',main:1,cross:[2,3],q:[6,8,11,14],d:'手里攥着一把不同颜色的线头，专把“你说的”和“我说的”织成“咱们的”。'},
+{n:'夯土脚印系',nick:'门槛考古家',main:2,cross:[4,0],q:[9,10,17,2],d:'不找机位先蹲门槛，看碑刻磨损、问匾哪年重修，脚印比打卡照实在。'},
+{n:'火塘添柴系',nick:'火塘攒局人',main:4,cross:[3,1],q:[14,18,19,4,7],d:'不信讲一次就铸牢，信的是把大家围一圈，走时还留一句“下次谁添柴”。'}
+];
+var ans=new Array(20).fill(null);
+var LETTERS='ABCDE'.split('');
+function dimQs(di){var r=[];Q.forEach(function(q,i){if(q[0]===di)r.push(i)});return r}
+function buildCard(gi,d){
+  var q=Q[gi],card=document.createElement('article');
+  card.className='svq';card.style.setProperty('--c',d.color);
+  var opts=q[2].map(function(txt,v){
+    return '<button type="button" class="svopt" data-q="'+gi+'" data-v="'+v+'"><b>'+LETTERS[v]+'</b><span>'+txt+'</span></button>';
+  }).join('');
+  card.innerHTML='<div class="svq-top"><span class="svq-no">'+(gi+1)+'</span><p class="svq-text">'+q[1]+'</p></div>'
+    +'<div class="svq-opts">'+opts+'</div>'
+    +'<button type="button" class="svskip" data-q="'+gi+'">未经历／无法判断 · 跳过此题</button>';
+  return card;
+}
+function renderQuestions(){
+  var form=$('survey-groups');form.innerHTML='';
+  var dimsBar=$('sv-dims');dimsBar.innerHTML=DIMS.map(function(d,i){
+    return '<span id="sv-chip-'+i+'" style="border-color:'+d.color+';color:'+d.color+'">'+d.name+' 0/'+dimQs(i).length+'</span>';
+  }).join('');
+  DIMS.forEach(function(d,di){
+    var grp=document.createElement('section');
+    grp.className='svgroup';grp.style.setProperty('--c',d.color);
+    grp.innerHTML='<div class="svgroup-head"><b class="svgroup-dot"></b><h3>'+d.name+'维度 · '+dimQs(di).length+' 题 / '+d.max+' 分</h3><small id="sv-d-'+di+'">0/'+dimQs(di).length+'</small></div>';
+    var wrap=document.createElement('div');
+    dimQs(di).forEach(function(gi){wrap.appendChild(buildCard(gi,d))});
+    grp.appendChild(wrap);form.appendChild(grp);
+  });
+  form.addEventListener('click',function(e){
+    var opt=e.target.closest('.svopt'),skip=e.target.closest('.svskip');
+    if(opt){
+      var gi=+opt.getAttribute('data-q'),v=+opt.getAttribute('data-v');
+      ans[gi]=v;syncCard(gi);updateBar();
+    }else if(skip){
+      var gi2=+skip.getAttribute('data-q');
+      ans[gi2]=-1;syncCard(gi2);updateBar();
+    }
+  });
+}
+function syncCard(gi){
+  var card=document.querySelectorAll('.svq')[gi];
+  card.querySelectorAll('.svopt').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-v')===ans[gi])});
+  card.classList.toggle('skipped',ans[gi]===-1);
+}
+function updateBar(){
+  var done=ans.filter(function(a){return a!==null}).length;
+  $('sv-done').textContent=done;
+  $('sv-bar').style.width=(done/20*100)+'%';
+  DIMS.forEach(function(d,i){
+    var qs=dimQs(i),c=qs.filter(function(gi){return ans[gi]!==null}).length;
+    var chip=$('sv-chip-'+i);chip.textContent=d.name+' '+c+'/'+qs.length;
+    chip.classList.toggle('on',c===qs.length);
+    $('sv-d-'+i).textContent=c+'/'+qs.length;
+  });
+  var btn=$('sv-submit');
+  btn.disabled=done<20;
+  $('sv-hint').textContent=done>=20?'全部完成，可以提交':'还有 '+(20-done)+' 题未作答';
+}
+function compute(){
+  var ds=[],miss=[];
+  DIMS.forEach(function(d,di){
+    var qs=dimQs(di),v=qs.filter(function(gi){return ans[gi]>=0});
+    var avg=v.length?v.reduce(function(s,gi){return s+ans[gi]},0)/v.length:null;
+    ds.push(avg===null?null:avg*1.25*qs.length);
+    miss.push(qs.length-v.length);
+  });
+  var total=0,totalMax=0,excl=[];
+  DIMS.forEach(function(d,di){
+    var max=dimQs(di).length*5;
+    if(miss[di]>=2){excl.push(di)}else{total+=ds[di];totalMax+=max}
+  });
+  return {ds:ds,miss:miss,total:total,totalMax:totalMax,excl:excl};
+}
+function drawRing(cv,ds,totalMax,p){
+  if(p===undefined)p=1;
+  var c=cv.getContext('2d'),W=cv.width=440,H=cv.height=440;c.clearRect(0,0,W,H);
+  var cx=220,cy=220,R=168,LW=44,a0=-Math.PI/2;
+  DIMS.forEach(function(d,i){
+    var share=d.max/totalMax*Math.PI*2;
+    c.beginPath();c.arc(cx,cy,R,a0,a0+share);c.strokeStyle='#ece3cd';c.lineWidth=LW;c.stroke();
+    if(ds[i]!==null){
+      var f=Math.min(1,ds[i]/(dimQs(i).length*5));
+      if(f>0.01){c.beginPath();c.arc(cx,cy,R,a0,a0+share*f*p);c.strokeStyle=d.color;c.lineWidth=LW;c.stroke()}
+    }
+    a0+=share;
+  });
+}
+function drawRadar(cv,ds,p){
+  if(p===undefined)p=1;
+  var c=cv.getContext('2d'),W=cv.width=640,H=cv.height=520;c.clearRect(0,0,W,H);
+  var cx=320,cy=252,R=186;
+  var P=function(f){return DIMS.map(function(d,i){var a=-Math.PI/2+i*2*Math.PI/5;return [cx+Math.cos(a)*R*f,cy+Math.sin(a)*R*f]})};
+  for(var g=1;g<=4;g++){
+    var p=P(g/4);
+    c.beginPath();c.moveTo(p[0][0],p[0][1]);for(var i=1;i<5;i++)c.lineTo(p[i][0],p[i][1]);c.closePath();
+    c.strokeStyle='#e3dcc6';c.lineWidth=1.5;c.stroke();
+  }
+  for(var i=0;i<5;i++){var p1=P(1);c.beginPath();c.moveTo(cx,cy);c.lineTo(p1[i][0],p1[i][1]);c.strokeStyle='#e9e2cd';c.stroke()}
+  var vals=DIMS.map(function(d,di){return ds[di]===null?0:Math.min(1,ds[di]/(dimQs(di).length*5))});
+  var vp=DIMS.map(function(d,i){var f=vals[i]*p,p1=P(1)[i];return [cx+(p1[0]-cx)*f,cy+(p1[1]-cy)*f]});
+  c.beginPath();c.moveTo(vp[0][0],vp[0][1]);for(var i2=1;i2<5;i2++)c.lineTo(vp[i2][0],vp[i2][1]);c.closePath();
+  c.fillStyle='rgba(166,56,44,.13)';c.fill();c.strokeStyle='#a6382c';c.lineWidth=2.5;c.stroke();
+  vp.forEach(function(p2,i){c.beginPath();c.arc(p2[0],p2[1],7,0,7);c.fillStyle=DIMS[i].color;c.fill();c.strokeStyle='#fffdf7';c.lineWidth=2.5;c.stroke()});
+  P(1.3).forEach(function(p2,i){
+    c.fillStyle=DIMS[i].color;c.font='600 24px "Microsoft YaHei",sans-serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillText(DIMS[i].name+' '+Math.round(vals[i]*100)+'%',p2[0],p2[1]);
+  });
+}
+function openResult(){
+  var r=compute();
+  var pct=r.totalMax?r.total/r.totalMax:0;
+  var STAGES=['认知奠基','意识内化','实践践行','价值传播','反思升华'];
+  var CHC=['#2c5478','#a6382c','#476a45','#b57f2a','#6d5385'];
+  var si=pct<0.4?0:pct<0.6?1:pct<0.75?2:pct<0.9?3:4;
+  var order=ARCH.map(function(a,i){
+    var v=a.q.filter(function(gi){return ans[gi]>=0});
+    var avg=v.length?v.reduce(function(s,gi){return s+ans[gi]},0)/v.length:0;
+    return {i:i,avg:avg,valid:v.length};
+  }).sort(function(x,y){return y.avg-x.avg||x.valid-y.valid});
+  var main=ARCH[order[0].i];
+  $('result-title').innerHTML='你是「<i>'+main.nick+'</i>」';
+  $('result-sub').textContent=main.n+' · 主属 '+DIMS[main.main].name+'，跨属 '+main.cross.map(function(ci){return DIMS[ci].name}).join('、');
+  $('result-max').textContent=r.totalMax;
+  $('result-stage').textContent='成长阶段 · '+STAGES[si];
+  var t0=performance.now(),dur=1100,finalScore=Math.round(r.total*10)/10;
+  function tick(now){
+    var t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3);
+    $('result-score').textContent=(finalScore*e).toFixed(1);
+    drawRing($('result-ring-cv'),r.ds,r.totalMax,e);
+    drawRadar($('result-radar'),r.ds,e);
+    if(t<1)requestAnimationFrame(tick);else $('result-score').textContent=String(finalScore);
+  }
+  requestAnimationFrame(tick);
+  $('result-bars').innerHTML=DIMS.map(function(d,i){
+    var max=dimQs(i).length*5,val=r.ds[i],p=val===null?0:val/max*100;
+    var label=val===null?'仅报有效题均分':val.toFixed(1)+' / '+max+' 分';
+    return '<div class="rbar"><div class="rbar-head"><b style="color:'+d.color+'">'+d.name+'</b><span>'+label+'</span></div><div class="rbar-track"><i data-w="'+p.toFixed(1)+'" style="--c:'+d.color+'"></i></div></div>';
+  }).join('');
+  requestAnimationFrame(function(){
+    $('result-bars').querySelectorAll('.rbar-track i').forEach(function(el,i){
+      setTimeout(function(){el.style.width=el.getAttribute('data-w')+'%'},140+i*90);
+    });
+  });
+  $('result-chain').innerHTML=STAGES.map(function(s,i){
+    return '<div class="chain-step'+(i<=si?' on':'')+(i===si?' now':'')+'" style="--c:'+CHC[i]+'"><i>'+(i+1)+'</i><b>'+s+'</b></div>';
+  }).join('<span class="chain-arrow">→</span>');
+  $('result-archetype').innerHTML='<div class="arch-card" style="--c:'+DIMS[main.main].color+'"><div class="arch-top"><div class="arch-seal">'+main.nick.charAt(0)+'</div><div><small>你的主导类型 · 六系之一</small><h3>'+main.n+'　<i>'+main.nick+'</i></h3></div></div><p>'+main.d+'</p><div class="arch-tags"><span class="tag-main">主属 · '+DIMS[main.main].name+'</span>'+main.cross.map(function(ci){return '<span class="tag" style="border-color:'+DIMS[ci].color+';color:'+DIMS[ci].color+'">跨属 · '+DIMS[ci].name+'</span>'}).join('')+'</div></div>';
+  var notes=[];
+  if(r.excl.length)notes.push('「'+r.excl.map(function(i){return DIMS[i].name}).join('、')+'」维度跳过题数达 2 题及以上，按规则只报有效题均分、未并入总分。');
+  notes.push('计分按“等级÷4×5”折算：A—E 依次 0、1.25、2.50、3.75、5 分；结果仅供教学参考，不替代教师判定。');
+  $('result-note').textContent=notes.join('');
+  var dlg=$('result-dialog');
+  if(dlg.showModal){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}else dlg.setAttribute('open','');
+}
+$('sv-submit').addEventListener('click',openResult);
+$('result-close').addEventListener('click',function(){var d=$('result-dialog');if(d.close)d.close();else d.removeAttribute('open')});
+$('result-redo').addEventListener('click',function(){
+  var d=$('result-dialog');if(d.close)d.close();else d.removeAttribute('open');
+  ans=new Array(20).fill(null);renderQuestions();updateBar();
+  var el=$('c-survey');if(el)el.scrollIntoView({behavior:'smooth'});
+});
+renderQuestions();updateBar();
+if(location.hash==='#result-demo'){
+  var pat=[4,3,2,3,4,3,2,4,3,3,2,-1,2,4,3,2,4,3,3,4];
+  pat.forEach(function(v,i){ans[i]=v});
+  renderQuestions();updateBar();openResult();
+}
+})();
 </script>
 <script type="text/plain" id="temple-source">import * as THREE from '__THREE__';
 import { OrbitControls } from '__ORBIT__';
@@ -2244,6 +2595,7 @@ function build(){
   // Kunming's paired ceremonial side archways.
   stoneGate(-7.15,6.1,3.2,2.65);stoneGate(7.15,6.1,3.2,2.65);
   hall(0,-3.0,6.8,2.6,2.3,false,true);
+  stairs(0,-5.87,3.264,4,-1);
   hall(0,-16.1,10.5,5.2,3.45,true);
   // 大成殿前御路、香炉与石狮
   box(1.02,.14,2.9,0,.40,-13.0,'stoneWarm');
@@ -2322,7 +2674,7 @@ function build(){
   });
   const ring = new THREE.Mesh(new THREE.RingGeometry(1,1.12,48),
     new THREE.MeshBasicMaterial({color:0xd79d46,side:THREE.DoubleSide,depthTest:false,transparent:true,opacity:.86}));
-  ring.rotation.x=-Math.PI/2;ring.visible=false;ring.renderOrder=3;scene.add(ring);
+  ring.rotation.x=-Math.PI/2;ring.visible=false;ring.renderOrder=3;scene.add(ring);demo.ring=ring;
   demo.mark=id=>{
     ring.visible=Number.isInteger(id);
     if(!ring.visible)return;
@@ -2332,6 +2684,145 @@ function build(){
   };
   demo.hotspots=hotspots;
   addPlaques();
+}
+// ===== v3.4 定位与行走导航 =====
+const LOC_NAMES=['泮池','棂星门','碑亭','大成殿'];
+const LOC_TIPS=['过三孔桥，向北穿过棂星门','向西前往碑亭，看赑屃驮碑','折返中轴，沿御路登台，直抵大成殿','已到核心点位：大成殿'];
+const LOC_AV=[v3(0,.06,15.6),v3(0,.06,4.7),v3(-3.8,.06,7.8),v3(0,.60,-13.0)];
+const AV_BASE=[1.82,.06,.06,.60];let avBase=0;
+const SEG_PTS=[
+ [[0,15.6],[0,4.7]],
+ [[0,4.7],[0,7.0],[-3.8,7.0],[-3.8,7.8]],
+ [[-3.8,7.8],[-3.8,7.0],[0,7.0],[0,-10.0],[1.5,-11.2],[1.5,-12.0],[0,-13.0]]
+];
+const TRAIL_CAMS=[
+ {eye:v3(0,3.4,21.2),look:v3(0,1.0,14.6)},
+ {eye:v3(4.4,2.6,2.2),look:v3(0,1.1,5.2)},
+ {eye:v3(0.2,2.8,7.8),look:v3(-3.8,1.1,7.8)},
+ {eye:v3(4.5,3.0,-7.0),look:v3(0,1.4,-13.0)}
+];
+// 每段路线的相机关键帧：首尾与站点机位重合，中途绕开门坊/殿宇，正反通用
+const SEG_CAMS=[
+ {f:[0,.45,.75,1],p:[v3(0,3.4,21.2),v3(0,3.1,10.6),v3(4.7,3.0,7.6),v3(4.4,2.6,2.2)]},
+ {f:[0,.5,1],p:[v3(4.4,2.6,2.2),v3(4.7,3.0,7.6),v3(0.2,2.8,7.8)]},
+ {f:[0,.30,.66,.85,1],p:[v3(0.2,2.8,7.8),v3(0,2.6,2.6),v3(0,2.6,1.6),v3(5.6,5.2,-3.0),v3(4.5,3.0,-7.0)]}
+];
+function buildRoute(from,to){
+  const fwd=to>from,segs=[];
+  if(fwd)for(let k=from;k<to;k++)segs.push({k,rev:false});else for(let k=from-1;k>=to;k--)segs.push({k,rev:true});
+  const lens=segs.map(s=>{const p=SEG_PTS[s.k];let L=0;for(let i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L});
+  const total=lens.reduce((a,b)=>a+b,0)||1;
+  const pts=[{x:LOC_AV[from].x,z:LOC_AV[from].z}],cams=[];let off=0;
+  const pushPt=p=>{const last=pts[pts.length-1];if(Math.hypot(p[0]-last.x,p[1]-last.z)>.02)pts.push({x:p[0],z:p[1]})};
+  segs.forEach((s,si)=>{
+    const raw=s.rev?SEG_PTS[s.k].slice().reverse():SEG_PTS[s.k];
+    raw.forEach(pushPt);
+    const c=SEG_CAMS[s.k],n=c.p.length;
+    for(let j=0;j<n;j++){
+      const idx=s.rev?n-1-j:j,cf=s.rev?1-c.f[idx]:c.f[idx];
+      const f=off+lens[si]/total*cf,p=c.p[idx],last=cams[cams.length-1];
+      if(!last||last.p.distanceTo(p)>.02||Math.abs(last.f-f)>1e-4)cams.push({f,p});
+    }
+    off+=lens[si]/total;
+  });
+  pushPt([LOC_AV[to].x,LOC_AV[to].z]);
+  let len=0;pts.forEach((p,i)=>{p.d=i<pts.length-1?Math.hypot(pts[i+1].x-p.x,pts[i+1].z-p.z):0;len+=p.d});
+  let acc=0;pts.forEach(p=>{p.cum=acc;acc+=p.d});
+  cams[0].f=0;cams[cams.length-1].f=1;
+  return {pts,len,cams};
+}
+
+function walkHeight(px,pz){
+  if(Math.abs(px)<=1.3&&pz>=9.7)return 1.82;
+  if(Math.abs(px)<=1.3&&pz>=8.3)return .06+1.76*((pz-8.3)/1.4);
+  if(Math.abs(px)<=1.7&&pz<=0.46&&pz>=-0.95)return .06+.665*((0.46-pz)/1.41);
+  if(Math.abs(px)<=4.1&&pz<=-0.875&&pz>=-5.125)return .725;
+  if(Math.abs(px)<=1.7&&pz<=-5.125&&pz>=-6.63)return .06+.665*((pz+6.63)/1.505);
+  if(Math.abs(px)<=2.6&&pz<=-11.0)return pz<=-12.9?.60:.06+.54*((-11.0-pz)/1.9);
+  if(Math.abs(px)<=5.95&&pz<=-12.75)return .60;
+  return .06;
+}
+const loc={on:false,cur:0,walking:false,from:0,to:0,start:0,len:1,route:[],cams:[]};
+const AV=[];
+const stagePlate=document.querySelector('.plate');
+const trail=new THREE.Group();let trailGeoB=null,trailGeoT=null;
+function clearTrail(){while(trail.children.length)trail.remove(trail.children[0]);}
+function addTrail(from,to){
+  clearTrail();
+  if(!trailGeoB){trailGeoB=new THREE.CylinderGeometry(.20,.24,.05,10);trailGeoT=new THREE.CylinderGeometry(.14,.18,.07,10)}
+  const r=buildRoute(from,to),pts=r.pts,len=r.len;
+  loc.route=pts;loc.len=len;loc.cams=r.cams;
+  const gap=.5;
+  for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],n=Math.max(1,Math.round(a.d/gap));
+    for(let j=1;j<=n;j++){
+      const t=j/n,x=a.x+(pts[i].x-a.x)*t,z=a.z+(pts[i].z-a.z)*t;
+      const g=new THREE.Group();
+      const base=new THREE.Mesh(trailGeoB,new THREE.MeshBasicMaterial({color:0x5a5446}));base.position.y=.02;
+      const top=new THREE.Mesh(trailGeoT,new THREE.MeshBasicMaterial({color:0xf2b72f}));top.position.y=.08;
+      g.add(base,top);
+      g.position.set(x,walkHeight(x,z)+.02,z);g.userData.t=(a.cum+a.d*t)/len;g.userData.top=top;g.userData.base=base;
+      trail.add(g);
+    }
+  }
+  trail.visible=true;
+}
+function trailView(i){const c=TRAIL_CAMS[i];return {eye:c.eye.clone(),look:c.look.clone()}}
+function setAvatar(x,z,face,bobY=0,sway=0){
+  const cf=Math.cos(face),sf=Math.sin(face);
+  AV.forEach(p=>{
+    const ox=p.userData.ox||0,oz=p.userData.oz||0;
+    p.position.set(x+ox*cf+oz*sf,p.userData.y+avBase+(p.userData.disc?0:bobY),z-ox*sf+oz*cf);
+    if(!p.userData.disc){p.rotation.y=face;p.rotation.z=sway}
+  });
+}
+function locFace(i,a,b){return i===1?Math.atan2(4.4,-2.5):(i===2?Math.PI/2:Math.atan2(b.x-a.x,b.z-a.z))}
+function showAvatar(on){AV.forEach(p=>p.visible=on)}
+function updateLocUI(){
+  if(!loc.on)return;
+  $('loc-now').textContent=LOC_NAMES[loc.cur];
+  $('loc-step').textContent='第 '+(loc.cur+1)+' 站 / 共 4 站';
+  $('loc-next').textContent=loc.walking?'正在前往「'+LOC_NAMES[loc.to]+'」…':(loc.cur<3?('接下来：'+LOC_TIPS[loc.cur]):'已到大成殿，可点“看讲解”回顾本殿内容');
+  const prev=$('loc-prev'),go=$('loc-go');
+  prev.disabled=loc.cur===0||loc.walking;go.disabled=loc.cur===3||loc.walking;
+  go.textContent=loc.cur<3?'去下一站 →':'已到终点';
+  document.querySelectorAll('#loc-dots span').forEach((d,i)=>d.classList.toggle('on',i===loc.cur));
+  document.querySelectorAll('.pin').forEach((b,i)=>b.classList.toggle('chosen',i===loc.cur));
+}
+function locSet(i,snap){
+  if(!Number.isInteger(i)||i<0||i>3||demo.failed||!controls)return;
+  loc.cur=i;loc.walking=false;clearTrail();trail.visible=false;
+  const f=trailView(i);
+  controls.target.copy(f.look);camera.position.copy(f.eye);controls.update();
+  const a=LOC_AV[i],b=i<3?LOC_AV[i+1]:LOC_AV[i-1];
+  avBase=AV_BASE[i];
+  const face=locFace(i,a,b);
+  setAvatar(a.x,a.z,face);
+  if(snap&&demo.mark)demo.mark(i);
+  updateLocUI();
+}
+function locWalk(i){
+  if(!loc.on||!Number.isInteger(i)||i<0||i>3||i===loc.cur||loc.walking||demo.failed||!controls)return;
+  loc.from=loc.cur;loc.to=i;loc.walking=true;loc.start=performance.now();
+  addTrail(loc.from,loc.to);
+  controls.enabled=false;if(demo.mark)demo.mark(i);updateLocUI();
+}
+function locOn(){
+  if(loc.on||demo.failed||!controls)return;
+  loc.on=true;$('loc-toggle').classList.add('on');$('loc-toggle').textContent='关闭定位';
+  $('loc-panel').hidden=false;
+  showAvatar(true);
+  if(stagePlate)stagePlate.style.display='none';
+  locSet(loc.cur,true);
+}
+function locOff(){
+  loc.on=false;loc.walking=false;clearTrail();trail.visible=false;if(controls)controls.enabled=true;
+  $('loc-toggle').classList.remove('on');$('loc-toggle').textContent='开启定位';
+  $('loc-panel').hidden=true;
+  showAvatar(false);
+  if(stagePlate)stagePlate.style.display='';
+  if(demo.mark)demo.mark(null);
+  document.querySelectorAll('.chosen.pin').forEach(b=>b.classList.remove('chosen'));
 }
 function resize(){
   if(!renderer)return;const w=$('model').clientWidth,h=$('model').clientHeight;
@@ -2365,7 +2856,23 @@ function animate(now){
   if(!visible||document.hidden||demo.failed||home.classList.contains('flat-view'))return;
   const dt=Math.min((now-lastTime)/1000||.016,.05);lastTime=now;
   demo.frames++;
-  if(touring){
+  if(loc.walking){
+    const dur=Math.min(9000,Math.max(2800,loc.len*350)),t=Math.min((now-loc.start)/dur,1),s=t*t*(3-2*t);
+    const d=s*loc.len,pts=loc.route;let k=0;while(k<pts.length-2&&pts[k+1].cum<d)k++;
+    const a=pts[k],b=pts[k+1],u=a.d?Math.min(1,Math.max(0,(d-a.cum)/a.d)):1;
+    const px=a.x+(b.x-a.x)*u,pz=a.z+(b.z-a.z)*u;
+    avBase=walkHeight(px,pz);
+    const face=Math.atan2(b.x-a.x,b.z-a.z),bob=Math.sin(now*.014)*.05,sway=Math.sin(now*.014)*.06;
+    setAvatar(px,pz,face,bob,sway);
+    trail.children.forEach(m=>{const on=m.userData.t<=s;m.scale.setScalar(on?.55:1);m.userData.top.material.color.setHex(on?0x9a948a:0xf2b72f);m.userData.base.material.color.setHex(on?0x6f6a5e:0x5a5446)});
+    const cs=loc.cams;let ci=0;while(ci<cs.length-2&&cs[ci+1].f<s)ci++;
+    const ca=cs[ci],cb=cs[ci+1],cu=cb.f>ca.f?Math.min(1,Math.max(0,(s-ca.f)/(cb.f-ca.f))):1;
+    camera.position.lerpVectors(ca.p,cb.p,cu);
+    controls.target.set(px,avBase+.9,pz);
+    camera.lookAt(controls.target);
+    if(demo.ring){demo.ring.visible=true;demo.ring.position.set(px,walkHeight(px,pz)+.08,pz);demo.ring.scale.set(1.7,1.4,1)}
+    if(t===1){loc.walking=false;loc.cur=loc.to;controls.enabled=true;clearTrail();trail.visible=false;const fc=trailView(loc.to);camera.position.copy(fc.eye);controls.target.copy(fc.look);controls.update();const aa=LOC_AV[loc.to],bb2=loc.to<3?LOC_AV[loc.to+1]:LOC_AV[loc.to-1];avBase=AV_BASE[loc.to];setAvatar(aa.x,aa.z,locFace(loc.to,aa,bb2));if(demo.mark)demo.mark(loc.to);updateLocUI()}
+  }else if(touring){
     const t=Math.min((now-tourStart)/23000,1);demo.tourProgress=t;
     // First approach the axis, then cross the Lingxing gate before the ceremonial hall.
     const stops=[v3(11,13,30),v3(0,3.0,14.5),v3(0,2.65,8.7),v3(0,2.65,3.1),v3(0,3.4,-7.8),v3(9,12,2)];
@@ -2418,7 +2925,7 @@ try{
   canvas.addEventListener('pointerup',e=>{
     if($('home').classList.contains('parts-view')||!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>5)return;
     const r=canvas.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
-    const hits=raycaster.intersectObjects(hotspots.map(h=>h.proxy));if(hits.length)window.showLesson(hits[0].object.userData.id);
+    const hits=raycaster.intersectObjects(hotspots.map(h=>h.proxy));if(hits.length){const hid=hits[0].object.userData.id;if(loc.on)locWalk(hid);else window.showLesson(hid)}
   });
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();demo.failed=true;window.usePlate?.()});
   // Keep in-page learning records when the graphics context is lost.
@@ -2437,6 +2944,57 @@ try{
   };
   Object.assign(demo,{renderer,scene,camera,controls,ready:true,light,reset,startTour,gradientMap});
   $('reset').onclick=()=>{reset();demo.mark(null);document.querySelectorAll('.chosen.pin,.chosen.stop').forEach(b=>b.classList.remove('chosen'))};$('tour').onclick=()=>home.classList.contains('flat-view')?window.showLesson(0):startTour();$('exitTour').onclick=reset;
+  // ===== v3.4 定位角色与控件 =====
+  scene.add(trail);trail.visible=false;
+  (()=>{
+    const toon=c=>new THREE.MeshToonMaterial({color:c,gradientMap});
+    const dome=new THREE.SphereGeometry(.16,14,10);dome.scale(1,.78,1);
+    const hair=new THREE.SphereGeometry(.205,16,10,0,Math.PI*2,0,Math.PI*.6);hair.scale(1,.88,1);
+    const sc=document.createElement('canvas');sc.width=sc.height=128;const sx=sc.getContext('2d'),rg=sx.createRadialGradient(64,64,10,64,64,62);
+    rg.addColorStop(0,'#22302a77');rg.addColorStop(.65,'#22302a44');rg.addColorStop(1,'#22302a00');sx.fillStyle=rg;sx.fillRect(0,0,128,128);
+    const shadowMat=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,opacity:.55,depthTest:false});
+    const parts=[
+      {geo:new THREE.CylinderGeometry(.075,.09,.22,8),c:0x2c5478,y:.11,ox:-.12},
+      {geo:new THREE.CylinderGeometry(.075,.09,.22,8),c:0x2c5478,y:.11,ox:.12},
+      {geo:new THREE.CylinderGeometry(.17,.315,.66,10),c:0xa6382c,y:.30,rim:1},
+      {geo:new THREE.CylinderGeometry(.30,.325,.055,10),c:0xc99a4c,y:.305},
+      {geo:new THREE.SphereGeometry(.105,12,10),c:0xa6382c,y:.66,ox:-.30,rim:1},
+      {geo:new THREE.SphereGeometry(.105,12,10),c:0xa6382c,y:.66,ox:.30,rim:1},
+      {geo:new THREE.BoxGeometry(.40,.09,.30),c:0x2c5478,y:.68},
+      {geo:new THREE.BoxGeometry(.07,.07,.07),c:0xc99a4c,y:.68,oz:.16},
+      {geo:new THREE.CylinderGeometry(.085,.095,.10,8),c:0xf6dfc2,y:.96},
+      {geo:new THREE.SphereGeometry(.20,18,14),c:0xf6dfc2,y:1.08,rim:1},
+      {geo:new THREE.SphereGeometry(.028,8,6),c:0x33302a,y:1.045,ox:-.075,oz:.185},
+      {geo:new THREE.SphereGeometry(.028,8,6),c:0x33302a,y:1.045,ox:.075,oz:.185},
+      {geo:hair,c:0x33302a,y:1.12,rim:1},
+      {geo:new THREE.CylinderGeometry(.27,.27,.05,14),c:0x2c5478,y:1.315,rim:1},
+      {geo:dome,c:0x2c5478,y:1.365,rim:1},
+      {geo:new THREE.SphereGeometry(.05,10,8),c:0xc99a4c,y:1.495},
+      {geo:new THREE.CircleGeometry(.62,24),y:.02,disc:1}
+    ];
+    parts.forEach(part=>{
+      const mat=part.disc?shadowMat:toon(part.c);
+      const p=new THREE.Mesh(part.geo,mat);
+      p.userData.y=part.y;p.userData.disc=part.disc||0;p.userData.ox=part.ox||0;p.userData.oz=part.oz||0;
+      p.frustumCulled=false;p.visible=false;
+      if(p.userData.disc){p.rotation.x=-Math.PI/2;p.renderOrder=4}
+      scene.add(p);AV.push(p);
+      if(part.rim){
+        const rim=new THREE.Mesh(part.geo,new THREE.MeshBasicMaterial({color:0xfaf3e3,side:THREE.BackSide}));
+        rim.userData.y=part.y;rim.userData.ox=part.ox||0;rim.userData.oz=part.oz||0;rim.userData.disc=0;
+        rim.frustumCulled=false;rim.visible=false;rim.scale.setScalar(1.13);
+        scene.add(rim);AV.push(rim);
+      }
+    });
+  })();
+  $('loc-toggle').onclick=()=>{if(demo.failed)return;loc.on?locOff():locOn()};
+  $('loc-close').onclick=locOff;
+  $('loc-prev').onclick=()=>locWalk(loc.cur-1);
+  $('loc-go').onclick=()=>locWalk(loc.cur+1);
+  document.querySelectorAll('#loc-dots span').forEach((d,i)=>d.onclick=()=>{if(loc.on&&i!==loc.cur)locWalk(i)});
+  hotspots.forEach((h,i)=>{h.b.onclick=()=>{if(loc.on)locWalk(i);else window.showLesson(i)}});
+  demo.loc={on:()=>loc.on,set:i=>locSet(i,true),walk:i=>locWalk(i),off:locOff};
+  if(/^#loc-demo\d?$/.test(location.hash)){locOn();const m=location.hash.match(/\d$/);if(m)locWalk(+m[0])}
   requestAnimationFrame(animate);
 }catch(error){
   demo.failed=true;demo.reason=error.message;
