@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3e9"><meta name="description" content="“庙”堂在野·文化润滇：云南文庙田野档案、双阁对读与铸牢中华民族共同体意识五维评价体系。"><title>“庙”堂在野｜云南文庙实践学习与五维评价</title><style>/*! Tailwind CSS v2.2.19 | MIT License | https://tailwindcss.com */
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3e9"><meta name="description" content="“庙”堂在野·文化润滇：云南文庙田野档案、双阁对读与铸牢中华民族共同体意识五维评价体系。"><title>“庙”堂在野｜云南文庙实践学习与五维评价</title><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#f7f3e9"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="庙堂在野"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><style>/*! Tailwind CSS v2.2.19 | MIT License | https://tailwindcss.com */
 .flex{display:flex}
 .items-center{align-items:center}
 
@@ -3233,5 +3233,96 @@ function buildShare(){
   if(boxEl)boxEl.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 })();
-</script></body></html>
+</script>
+<style id="pwa-style">
+#pwa-tip{position:fixed;left:0;right:0;bottom:0;z-index:9998;display:none;background:#fbf7ec;border-top:1px solid #cfd9cd;box-shadow:0 -6px 20px #1c3b3220;padding:11px 14px calc(11px + env(safe-area-inset-bottom));font:14px/1.5 "Microsoft YaHei",sans-serif;color:#1c4038;align-items:center;gap:10px}
+#pwa-tip.on{display:flex}
+#pwa-tip .ic{flex:none;width:38px;height:38px;border-radius:9px;background:#a6382c;color:#fdf6e6;display:flex;align-items:center;justify-content:center;font:700 18px KaiTi,serif}
+#pwa-tip .tx{flex:1;min-width:0}
+#pwa-tip b{display:block;font-size:14px}
+#pwa-tip small{color:#5a6b60;font-size:12px}
+#pwa-tip button{flex:none;min-height:36px;padding:7px 13px;border-radius:8px;border:1px solid #9ab6a7;background:#fafcf6;color:#215e52;font-weight:600;font-size:13px}
+#pwa-tip button.yes{background:#216e66;border-color:#1c625b;color:#fff}
+#pwa-tip .x{border:0;background:none;color:#7b8b80;font-size:19px;padding:0 5px;min-height:auto}
+#pwa-ios{position:fixed;inset:0;z-index:9999;display:none;background:#10241f66;align-items:flex-end;justify-content:center;padding:0}
+#pwa-ios.on{display:flex}
+#pwa-ios div{background:#fbf7ec;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom));font:14px/1.75 "Microsoft YaHei",sans-serif;color:#1c4038}
+#pwa-ios b{display:block;font-size:16px;margin-bottom:8px}
+#pwa-ios ol{margin:0;padding-left:20px}
+#pwa-ios button{margin-top:14px;width:100%;min-height:42px;border-radius:9px;background:#216e66;color:#fff;border:0;font-weight:600}
+</style>
+<div id="pwa-tip" role="region" aria-label="添加到桌面">
+  <span class="ic">庙</span>
+  <span class="tx"><b>把它装到桌面</b><small id="pwa-sub">下次点图标即开，不用再找链接</small></span>
+  <button class="yes" id="pwa-yes" type="button">添加</button>
+  <button class="x" id="pwa-x" type="button" aria-label="关闭">×</button>
+</div>
+<div id="pwa-ios" role="dialog" aria-modal="true" aria-label="添加到主屏幕">
+  <div>
+    <b>iPhone · 添加到主屏幕</b>
+    <ol>
+      <li>点 Safari 底部（或顶部）的 <b>分享</b> 按钮 ↑</li>
+      <li>在列表里往下找，点「<b>添加到主屏幕</b>」</li>
+      <li>右上角点「添加」，桌面就多了一个“庙”字图标</li>
+    </ol>
+    <button id="pwa-ios-ok" type="button">知道了</button>
+  </div>
+</div>
+<script id="pwa-script">
+(function(){
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch(e){}
+    });
+  }
+  var tip = document.getElementById('pwa-tip'),
+      sub = document.getElementById('pwa-sub'),
+      yes = document.getElementById('pwa-yes'),
+      iosBox = document.getElementById('pwa-ios'),
+      deferred = null;
+
+  function dismissed(){ try { return localStorage.getItem('pwa_dismiss') === '1'; } catch(e){ return false; } }
+  function dismiss(){ try { localStorage.setItem('pwa_dismiss','1'); } catch(e){} tip.classList.remove('on'); }
+  function show(onclick, label, note){
+    if (dismissed() || tip.classList.contains('on')) return;
+    sub.textContent = note;
+    yes.textContent = label;
+    yes.onclick = onclick;
+    tip.classList.add('on');
+  }
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) return;
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
+  var isWX = /MicroMessenger/i.test(ua);
+  var isSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|MQQBrowser|UCBrowser/i.test(ua);
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    setTimeout(function(){
+      show(function(){
+        if (!deferred) return;
+        deferred.prompt();
+        deferred.userChoice.then(function(){ deferred = null; dismiss(); });
+      }, '立即添加', '下次点图标即开，不用再找链接');
+    }, 6000);
+  });
+
+  if (isWX) {
+    setTimeout(function(){
+      show(function(){ document.getElementById('pwa-x').click(); }, '知道了',
+        '点右上角「···」→ 在浏览器打开，可添加到桌面');
+    }, 5000);
+  } else if (isIOS && isSafari) {
+    setTimeout(function(){
+      show(function(){ iosBox.classList.add('on'); }, '怎么加', 'iPhone 需手动添加到主屏幕，点这里看步骤');
+    }, 5000);
+  }
+
+  document.getElementById('pwa-x').onclick = dismiss;
+  document.getElementById('pwa-ios-ok').onclick = function(){ iosBox.classList.remove('on'); dismiss(); };
+})();
+</script>
+</body></html>
 
