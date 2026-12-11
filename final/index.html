@@ -892,18 +892,18 @@ footer small{white-space:normal;max-width:100%}
 <section class="fp" id="footprint" aria-labelledby="fp-title">
 <div class="fp-inner">
 <div class="chapter"><b></b>来访足迹</div>
-<h2 id="fp-title">这页被谁读过：在线、累计与来处</h2>
-<p class="fp-lede">右侧按省级行政区聚合了这页的访问量，颜色越深、红点越大，说明来自那里的读者越多。点“云南”可以把视角切到省内，看清是哪几座城在打开它。</p>
+<h2 id="fp-title">这个文庙故事走到了哪里：正在读的人、读过的总人数与他们的来处</h2>
+<p class="fp-lede">地图上每一处亮起的省份，都有一位读者在那里打开过这一页。颜色越深、红点越亮，说明聚在那里的同读越多。点“云南”，可以看看省内是哪几座城的人，正和你读着同一个文庙故事。</p>
 <div class="fp-grid">
 <div class="fp-panel fp-numbers">
 <div class="fp-tiles">
-<div class="fp-tile fp-tile-live"><span class="fp-k">实时在线</span><b class="fp-v" id="fp-online">—</b><i>人</i><small>近 5 分钟内仍在页面上的设备</small></div>
-<div class="fp-tile"><span class="fp-k">今日访问</span><b class="fp-v" id="fp-today">—</b><i>次</i><small id="fp-today-sub">今日 00:00 起累计</small></div>
-<div class="fp-tile"><span class="fp-k">累计访问</span><b class="fp-v" id="fp-total">—</b><i>次</i><small>自 2026 年 12 月上线起累计</small></div>
+<div class="fp-tile fp-tile-live"><span class="fp-k">正在读</span><b class="fp-v" id="fp-online">—</b><i>人</i><small>此刻正与你同在这一页的读者</small></div>
+<div class="fp-tile"><span class="fp-k">今日读者</span><b class="fp-v" id="fp-today">—</b><i>人</i><small id="fp-today-sub">今天 00:00 起到访的读者，每人每天记一次</small></div>
+<div class="fp-tile"><span class="fp-k">累计读者</span><b class="fp-v" id="fp-total">—</b><i>人</i><small>自 2026 年 12 月上线以来到访的读者</small></div>
 </div>
-<div class="fp-cover">足迹已覆盖 <b id="fp-cover-n">—</b> 个省级行政区</div>
-<ol class="fp-ranks" id="fp-ranks" aria-label="访问来源省份排行"></ol>
-<p class="fp-note" id="fp-note">正在读取访问数据…</p>
+<div class="fp-cover">读者的足迹已抵达 <b id="fp-cover-n">—</b> 个省级地区</div>
+<ol class="fp-ranks" id="fp-ranks" aria-label="读者来源排行"></ol>
+<p class="fp-note" id="fp-note">正在清点读者的足迹…</p>
 </div>
 <div class="fp-panel fp-mapbox">
 <div class="fp-maptop">
@@ -911,11 +911,11 @@ footer small{white-space:normal;max-width:100%}
 <button type="button" role="tab" data-view="cn" aria-selected="true">全国</button>
 <button type="button" role="tab" data-view="yn" aria-selected="false">云南</button>
 </div>
-<span class="fp-live"><i></i>15 秒刷新</span>
-<button type="button" class="fp-locate" id="fp-locate" title="用浏览器定位或 IP 粗定位，把你自己标在图上">定位我</button>
+<span class="fp-live"><i></i>每 15 秒更新</span>
+<button type="button" class="fp-locate" id="fp-locate" title="授权定位后，把你所在的城市在地图上点亮；只精确到城市，不记录精确坐标">点亮我的城市</button>
 </div>
-<div class="fp-canvas"><canvas id="fp-map" aria-label="访客来源中国地图"></canvas><div class="fp-tip" id="fp-tip" hidden></div></div>
-<div class="fp-legend"><span>少</span><i class="fp-scale"></i><span>多</span><em id="fp-you">定位中…</em></div>
+<div class="fp-canvas"><canvas id="fp-map" aria-label="读者来源中国地图"></canvas><div class="fp-tip" id="fp-tip" hidden></div></div>
+<div class="fp-legend"><span>少</span><i class="fp-scale"></i><span>多</span><em id="fp-you">正在寻找你的城市…</em></div>
 </div>
 </div>
 </div>
@@ -1487,13 +1487,13 @@ window.FP_REAL = (function () {
       .catch(function () {
         clearTimeout(to);
         var el = document.getElementById('fp-you');
-        if (el) { el.textContent = '未取到定位'; }
+        if (el) { el.textContent = '还没点亮你的城市，点上方“点亮我的城市”试试'; }
       });
   }
   function preciseLocate() {
     if (!navigator.geolocation) { ipLocate(); return; }
     var el = document.getElementById('fp-you');
-    if (el) { el.textContent = '定位中…'; }
+    if (el) { el.textContent = '正在寻找你的城市…'; }
     navigator.geolocation.getCurrentPosition(function (pos) {
       var la = pos.coords.latitude, lo = pos.coords.longitude;
       var near = nearest(la, lo);
@@ -1677,10 +1677,10 @@ window.FP_REAL = (function () {
     ol.innerHTML = html;
     var note = document.getElementById('fp-note');
     note.innerHTML = mode === 'real'
-      ? '数据来源：全站共享计数服务（Abacus），每 15 秒同步；在线数为 <b>5 分钟内</b>仍有心跳的设备数，同一窗口同一设备只计一次。'
+      ? '这一页的数字由匿名计数汇成：只记录读者所在的省与城市，<b>不保存精确位置</b>；每位读者每天只计一次，页面每 15 秒自动更新。'
       : (CFG.showDemoNote
-        ? '当前未接入统计后端，以上为<b>本地演示数据</b>（按上线天数与访问时段模拟）<span class="fp-demo">演示</span>；接上后端后自动切为真实统计。'
-        : '统计口径：在线数为 5 分钟内活跃设备，访问数为页面打开次数。');
+        ? '未接统计服务，以上为<b>本地演示数据</b>（按上线天数与访问时段模拟）<span class="fp-demo">演示</span>；接上后自动换成真实读者数。'
+        : '统计口径：正在读指 5 分钟内活跃的读者，读者数为页面被打开的次数。');
   }
 
   /* ---------- 切换全国 / 云南 ---------- */
@@ -1710,7 +1710,7 @@ window.FP_REAL = (function () {
       tip.hidden = false;
       tip.style.left = h.dot.x + 'px';
       tip.style.top = h.dot.y + 'px';
-      tip.innerHTML = h.dot.name + ' · <b>' + h.dot.v.toLocaleString('zh-CN') + '</b> 次';
+      tip.innerHTML = h.dot.name + ' · <b>' + h.dot.v.toLocaleString('zh-CN') + '</b> 位读者';
     } else {
       tip.hidden = true;
     }
